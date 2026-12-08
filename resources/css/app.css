@@ -1,0 +1,175 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-200: #a7f3d0;
+    --color-brand-300: #6ee7b7;
+    --color-brand-400: #34d399;
+    --color-brand-500: #10b981;
+    --color-brand-600: #059669;
+    --color-brand-700: #047857;
+    --color-brand-800: #065f46;
+    --color-brand-900: #064e3b;
+    --color-brand-950: #022c22;
+
+    --color-accent-400: #fbbf24;
+    --color-accent-500: #f59e0b;
+    --color-accent-600: #d97706;
+
+    --color-surface: #ffffff;
+    --color-surface-muted: #f6f7f9;
+    --color-surface-raised: #ffffff;
+    --color-line: #e5e7eb;
+    --color-ink: #0f172a;
+    --color-ink-muted: #64748b;
+    --color-ink-soft: #94a3b8;
+
+    --radius-xs: 0.375rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --radius-2xl: 1.75rem;
+
+    --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+    --shadow-raised: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+    --shadow-pop: 0 24px 48px -12px rgb(15 23 42 / 0.25);
+}
+
+:root {
+    --sidebar-bg: #0b1f1c;
+    --sidebar-ink: #d5e4e0;
+    --sidebar-ink-muted: #8ba8a1;
+}
+
+.dark {
+    --color-surface: #111a19;
+    --color-surface-muted: #0b1413;
+    --color-surface-raised: #152220;
+    --color-line: #22322f;
+    --color-ink: #e8f0ee;
+    --color-ink-muted: #9ab0ab;
+    --color-ink-soft: #6d8580;
+    --sidebar-bg: #07110f;
+    --sidebar-ink: #d5e4e0;
+    --sidebar-ink-muted: #7e9a93;
+}
+
+@layer base {
+    * {
+        border-color: var(--color-line);
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        min-height: 100vh;
+    }
+
+    ::selection {
+        background: var(--color-brand-200);
+        color: var(--color-brand-950);
+    }
+
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type='number'] {
+        -moz-appearance: textfield;
+    }
+}
+
+@layer components {
+    .focus-ring {
+        @apply outline-none ring-offset-2 ring-offset-surface focus-visible:ring-2 focus-visible:ring-brand-500/60;
+    }
+
+    .card {
+        @apply bg-surface border border-line rounded-xl shadow-card;
+    }
+
+    .field-label {
+        @apply block text-sm font-medium text-ink mb-1.5;
+    }
+
+    .field {
+        @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-soft shadow-xs transition;
+        @apply focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-ink-muted;
+    }
+
+    .field-error {
+        @apply border-rose-500 focus:border-rose-500 focus:ring-rose-500/20;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto;
+    }
+
+    .data-table {
+        @apply w-full text-sm;
+    }
+
+    .data-table thead th {
+        @apply bg-surface-muted/70 px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-muted whitespace-nowrap;
+    }
+
+    .data-table tbody td {
+        @apply px-4 py-3 align-middle border-t border-line text-ink;
+    }
+
+    .data-table tbody tr {
+        @apply transition-colors hover:bg-brand-50/40 dark:hover:bg-brand-900/10;
+    }
+
+    .scrollbar-slim {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line) transparent;
+    }
+
+    .scrollbar-slim::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .scrollbar-slim::-webkit-scrollbar-thumb {
+        background: var(--color-line);
+        border-radius: 9999px;
+    }
+}
+
+@media print {
+    .no-print,
+    aside,
+    nav,
+    header {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    .print-area {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
